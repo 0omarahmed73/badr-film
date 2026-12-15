@@ -39,6 +39,10 @@ button:focus-visible,input:focus-visible{outline:1px solid var(--gold);outline-o
 #mute{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:max(10px,env(safe-area-inset-left,0px));width:44px;height:44px;pointer-events:auto;display:grid;place-items:center;opacity:.6}
 #mute:hover,#auto:hover{opacity:1}
 #auto{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:calc(max(10px,env(safe-area-inset-left,0px)) + 46px);width:44px;height:44px;pointer-events:auto;display:grid;place-items:center;opacity:.6}
+#dl{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:calc(max(10px,env(safe-area-inset-left,0px)) + 92px);width:44px;height:44px;pointer-events:auto;display:grid;place-items:center;opacity:.6;color:var(--bone)}
+#dl:hover{opacity:1}#dl:focus-visible{outline:1px solid var(--gold);outline-offset:-6px}
+body.framed #dl,body.framed #dlNote{display:none}
+#dlNote{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 #auto svg{fill:var(--bone)}#auto .pl{display:none}#auto.off .pl{display:block}#auto.off .pz{display:none}
 #mute i{display:flex;gap:3px;align-items:center;height:14px}
 #mute i b{display:block;width:1.5px;background:var(--bone);height:100%;animation:bar 1.3s ease-in-out infinite}
@@ -94,6 +98,7 @@ button:focus-visible,input:focus-visible{outline:1px solid var(--gold);outline-o
   <div id="clock"><div id="date">٢ هـ</div><div id="loc">الحجاز</div></div>
   <button id="mute" class="ui" type="button" aria-label="تشغيل الصوت أو كتمه"><i><b></b><b></b><b></b><b></b></i></button>
   <button id="auto" class="ui" type="button" aria-label="إيقاف التشغيل التلقائي"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><g class="pz"><rect x="3" y="2" width="3.4" height="12"/><rect x="9.6" y="2" width="3.4" height="12"/></g><path class="pl" d="M4 2l10 6-10 6z"/></svg></button>
+  <a id="dl" class="ui" href="badr-kids.mp4" download="حكاية بدر - نسخة الأطفال.mp4" aria-label="تحميل فيديو نسخة الأطفال" title="تحميل فيديو نسخة الأطفال"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.5v8.2M4.6 6.6 8 10l3.4-3.4M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <div id="labels"></div>
   <div id="cap">
     <p id="line" aria-live="polite"></p>
@@ -130,13 +135,14 @@ button:focus-visible,input:focus-visible{outline:1px solid var(--gold);outline-o
   <div id="prog"><div id="bar"></div></div>
   <div id="step"><span id="stepName">نفحص جهازك</span><span id="stepPct">٠٪</span></div>
   <button id="begin" type="button" disabled>ابدأ المشاهدة</button>
-  <div id="note">الفيلم يتقدّم تلقائيًا مع التعليق. زرّ الإيقاف أعلى اليسار (أو المسافة) يوقفه، والنقر يتخطّى، والسهم الأيمن يرجع. الجيوش في الفيلم رموز مجرّدة، ولا يصوّر الأشخاص.</div>
+  <div id="note">الفيلم يتقدّم تلقائيًا مع التعليق. زرّ الإيقاف أعلى اليسار (أو المسافة) يوقفه، والنقر يتخطّى، والسهم الأيمن يرجع. الجيوش في الفيلم رموز مجرّدة، ولا يصوّر الأشخاص. <a id="dlNote" href="badr-kids.mp4" download="حكاية بدر - نسخة الأطفال.mp4">تحميل نسخة الأطفال (فيديو)</a></div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 "use strict";
 (() => {
+try { if (window.self !== window.top) document.body.classList.add('framed'); } catch (e) { document.body.classList.add('framed'); }
 /* ---------- utils ---------- */
 const $ = s => document.querySelector(s);
 if (!window.THREE) { $('#stepName').textContent = 'تعذّر تحميل مكتبة العرض. أعد تحميل الصفحة.'; return; }
